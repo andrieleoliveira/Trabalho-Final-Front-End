@@ -1,145 +1,354 @@
-/* Refinamento da identidade visual */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* Identidade visual e estrutura */
 
 .login-page {
-    grid-template-columns: 1.1fr 0.9fr;
-    min-height: 100dvh;
-    padding: 12px;
-    gap: 16px;
+    --green-dark: #172e29;
+    --green-light: #d7f99b;
+    --green-medium: #345047;
+    --background: #f9f9f6;
+
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 16px;
+    gap: 24px;
+    background-color: var(--background);
+    font-family: "Manrope", sans-serif;
+    color: var(--green-dark);
 }
+
+/* Painel de apresentação */
 
 .login-presentation {
-    padding: 32px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+    border-radius: 24px;
+    background-color: var(--green-dark);
+    background-image: radial-gradient(
+        rgba(255, 255, 255, 0.08) 1px,
+        transparent 1px
+    );
+    background-size: 22px 22px;
+    color: #ffffff;
 }
 
-.login-introduction {
-    padding: 24px 0;
-}
+/* Logo */
 
-.login-tag {
-    margin-bottom: 18px;
-}
-
-.login-introduction h1 {
-    font-size: clamp(32px, 3.5vw, 56px);
-    letter-spacing: -2px;
-}
-
-.login-introduction > p {
-    margin-top: 16px;
-    margin-bottom: 24px;
-    max-width: 400px;
-}
-
-/* Símbolo da marca */
-
-.login-brand-icon {
+.login-logo {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 12px;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.login-logo svg {
+    background-color: var(--green-light);
+    color: var(--green-dark);
+    padding: 9px;
     width: 44px;
     height: 44px;
     border-radius: 12px;
-    background-color: var(--green-light);
 }
 
-.login-brand-icon svg {
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    stroke-width: 3;
+/* Texto de apresentação */
+
+.login-introduction {
+    padding: 48px 0;
 }
 
-/* Refinamento dos cards */
-
-.login-job-card {
-    max-width: 420px;
-    padding: 16px;
-}
-
-.login-job-info {
-    flex: 1;
-}
-
-.login-job-tags {
-    display: flex;
-    gap: 6px;
-}
-
-.login-job-tags span {
-    background-color: rgba(215, 249, 155, 0.12);
-    padding: 4px 10px;
-    border-radius: 5px;
-    font-size: 10px;
-    font-weight: 600;
-}
-
-.login-job-arrow {
+.login-tag {
+    display: inline-block;
     color: var(--green-light);
-    flex-shrink: 0;
-}
-
-.login-opportunity-card {
-    padding: 12px 16px;
-    margin-top: 12px;
-    margin-right: 12px;
-}
-
-/* Ajustes do formulário */
-
-.login-access {
-    padding: 20px 40px;
-}
-
-.login-form-container {
-    max-width: 400px;
-    padding: 24px 0;
-}
-
-.login-description {
-    color: #53635a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
     margin-bottom: 24px;
 }
 
-.login-form {
-    gap: 18px;
+.login-introduction h1 {
+    font-size: clamp(36px, 4vw, 64px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+    max-width: 650px;
 }
 
-.login-field {
-    gap: 8px;
+.login-introduction h1 span {
+    color: var(--green-light);
 }
 
-.login-input {
-    min-height: 50px;
+.login-introduction > p {
+    color: #b4c7bf;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-top: 24px;
+    margin-bottom: 40px;
 }
 
-.login-input input {
-    padding: 13px 0;
-}
+/* Card decorativo de vaga */
 
-.login-input input::placeholder {
-    color: #69766e;
-}
-
-.login-submit {
-    padding: 15px 20px;
-}
-
-.login-divider {
+.login-job-card {
     display: flex;
     align-items: center;
     gap: 16px;
-    margin: 20px 0 16px;
-    color: #53635a;
-    font-size: 12px;
+    padding: 20px;
+    max-width: 390px;
+    background-color: var(--green-medium);
+    border: 1px solid #597068;
+    border-radius: 16px;
+    transition: transform 0.3s ease;
 }
 
-.login-divider::before,
-.login-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background-color: #d5dbd5;
+.login-job-card:hover {
+    transform: translateY(-5px);
 }
+
+.login-company-icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background-color: var(--green-light);
+    color: var(--green-dark);
+    border-radius: 12px;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.login-job-card h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.login-job-card p {
+    font-size: 12px;
+    color: #b4c7bf;
+    margin-bottom: 8px;
+}
+
+.login-job-card span {
+    font-size: 11px;
+    color: var(--green-light);
+}
+
+/* Card decorativo de oportunidade */
+
+.login-opportunity-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 16px 20px;
+    margin-top: 16px;
+    margin-left: auto;
+    background-color: #e3f4d2;
+    color: var(--green-dark);
+    border-radius: 14px;
+    transform: rotate(-4deg);
+    transition: transform 0.3s ease;
+}
+
+.login-opportunity-card:hover {
+    transform: rotate(0deg);
+}
+
+.login-opportunity-card svg {
+    flex-shrink: 0;
+    padding: 7px;
+    width: 36px;
+    height: 36px;
+    background-color: var(--green-dark);
+    color: var(--green-light);
+    border-radius: 50%;
+}
+
+.login-opportunity-card strong {
+    font-size: 13px;
+}
+
+.login-opportunity-card p {
+    font-size: 11px;
+    margin-top: 4px;
+    color: #526359;
+}
+
+.login-slogan {
+    font-size: 12px;
+    color: #b4c7bf;
+    letter-spacing: 0.5px;
+}
+
+/* Painel de acesso */
+
+.login-access {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 32px 48px;
+}
+
+.login-platform {
+    align-self: flex-end;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: #78857d;
+}
+
+/* Formulário */
+
+.login-form-container {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 0;
+}
+
+.login-welcome {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #527460;
+}
+
+.login-form-container h2 {
+    font-size: clamp(32px, 3vw, 46px);
+    font-weight: 800;
+    letter-spacing: -2px;
+    line-height: 1.2;
+    margin-top: 12px;
+}
+
+.login-description {
+    color: #707a74;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 12px;
+    margin-bottom: 36px;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* Campos do formulário */
+
+.login-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.login-field label {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.login-input {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    padding: 0 16px;
+    background-color: #ffffff;
+    border: 1px solid #d5dbd5;
+    border-radius: 10px;
+    color: #84918a;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.login-input:focus-within {
+    border-color: #527460;
+    box-shadow: 0 0 0 4px rgba(82, 116, 96, 0.10);
+}
+
+.login-input input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    padding: 16px 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--green-dark);
+}
+
+.login-input input::placeholder {
+    color: #8a958d;
+}
+
+/* Visualização da senha */
+
+.login-password-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #84918a;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.login-password-toggle:hover {
+    color: var(--green-dark);
+}
+
+/* Botão principal */
+
+.login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    width: 100%;
+    padding: 18px 24px;
+    margin-top: 8px;
+    background-color: var(--green-dark);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.login-submit svg {
+    color: var(--green-light);
+    transition: transform 0.3s ease;
+}
+
+.login-submit:hover {
+    background-color: var(--green-medium);
+    transform: translateY(-2px);
+}
+
+.login-submit:hover svg {
+    transform: translateX(4px);
+}
+
+.login-submit:active {
+    transform: translateY(0);
+}
+
+/* Botão secundário */
 
 .login-register {
     display: flex;
@@ -164,81 +373,86 @@
     background-color: #e3f4d2;
 }
 
-.login-platform,
+/* Divisor */
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0 16px;
+    color: #53635a;
+    font-size: 12px;
+}
+
+.login-divider::before,
+.login-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: #d5dbd5;
+}
+
+/* Rodapé */
+
 .login-footer {
-    color: #59675f;
+    display: block;
+    padding: 0;
+    border: none;
+    background: transparent;
+    text-align: center;
+    font-size: 11px;
+    color: #78857d;
 }
 
-/* Navegação pelo teclado */
+/* Responsividade */
 
-.login-page button:focus-visible {
-    outline: 3px solid #759b58;
-    outline-offset: 4px;
-}
-
-/* Notebooks com telas menores */
-
-@media (min-width: 769px) and (max-height: 800px) {
-
+@media (max-width: 1024px) {
     .login-presentation {
-        padding: 24px 32px;
-    }
-
-    .login-introduction {
-        padding: 16px 0;
-    }
-
-    .login-introduction h1 {
-        font-size: clamp(30px, 3.2vw, 48px);
-    }
-
-    .login-form-container {
-        padding: 16px 0;
+        padding: 32px;
     }
 
     .login-access {
-        padding: 16px 32px;
-    }
-
-    .login-description {
-        margin-bottom: 20px;
+        padding: 24px;
     }
 }
 
-/* Celulares */
-
 @media (max-width: 768px) {
-
     .login-page {
         grid-template-columns: 1fr;
+        padding: 12px;
         gap: 0;
     }
 
     .login-presentation {
-        padding: 24px;
+        padding: 28px;
+        border-radius: 18px;
     }
 
     .login-introduction {
-        padding: 24px 0 0;
+        padding: 32px 0 0;
     }
 
     .login-introduction h1 {
-        font-size: 34px;
+        font-size: 36px;
+        letter-spacing: -1.5px;
     }
 
     .login-introduction > p {
         margin-bottom: 0;
     }
 
+    .login-job-card,
+    .login-opportunity-card,
+    .login-slogan,
+    .login-platform {
+        display: none;
+    }
+
     .login-access {
         padding: 24px 16px;
     }
-}
 
-/* Respeita a preferência por menos animações */
-
-@media (prefers-reduced-motion: reduce) {
-    .login-page * {
-        transition: none;
+    .login-form-container {
+        padding: 24px 0 40px;
     }
 }
