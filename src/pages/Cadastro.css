@@ -1,0 +1,71 @@
+/* Benefícios apresentados no painel verde */
+
+.cadastro-beneficios {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 32px;
+}
+
+.cadastro-beneficio {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #e3f4d2;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.cadastro-beneficio svg {
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background-color: #345047;
+    color: #d7f99b;
+}
+
+/* Espaçamento do formulário de cadastro */
+
+.cadastro-container {
+    padding: 16px 0;
+}
+
+.cadastro-container .login-description {
+    margin-bottom: 20px;
+}
+
+.cadastro-form {
+    gap: 14px;
+}
+
+.cadastro-form .login-field {
+    gap: 6px;
+}
+
+.cadastro-form .login-input {
+    min-height: 46px;
+}
+
+.cadastro-form .login-input input {
+    padding: 12px 0;
+}
+
+.cadastro-container .login-divider {
+    margin: 18px 0 12px;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+
+    .cadastro-beneficios {
+        display: none;
+    }
+
+    .cadastro-container {
+        padding: 24px 0;
+    }
+
+}
