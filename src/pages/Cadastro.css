@@ -1,4 +1,4 @@
-/* Benefícios apresentados no painel verde */
+/* Benefícios apresentados no painel azul petróleo */
 
 .cadastro-beneficios {
     display: flex;
@@ -11,7 +11,7 @@
     display: flex;
     align-items: center;
     gap: 14px;
-    color: #e3f4d2;
+    color: #ddf1f2;
     font-size: 14px;
     font-weight: 500;
 }
@@ -22,8 +22,8 @@
     padding: 8px;
     flex-shrink: 0;
     border-radius: 50%;
-    background-color: #345047;
-    color: #d7f99b;
+    background-color: var(--blue-medium);
+    color: var(--blue-light);
 }
 
 /* Espaçamento do formulário de cadastro */
