@@ -1,0 +1,218 @@
+.ob-hero-section {
+    background: #f3f7f8;
+    padding: 42px 6%;
+}
+
+.ob-hero-section * {
+    box-sizing: border-box;
+}
+
+.ob-hero-container {
+    position: relative;
+    overflow: hidden;
+
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 80px 40px;
+
+    border-radius: 26px;
+
+    background-color: #102f3b;
+
+    background-image:
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(144, 215, 221, 0.15),
+            transparent 45%
+        ),
+        radial-gradient(
+            rgba(144, 215, 221, 0.10) 1px,
+            transparent 1px
+        );
+
+    background-size: 100% 100%, 24px 24px;
+}
+
+.ob-hero-content {
+    position: relative;
+    z-index: 1;
+
+    max-width: 1000px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+/* Selo superior */
+
+.ob-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 18px;
+    margin-bottom: 26px;
+
+    background: rgba(144, 215, 221, 0.08);
+    border: 1px solid rgba(144, 215, 221, 0.25);
+    border-radius: 50px;
+
+    color: #90d7dd;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ob-hero-dot {
+    width: 8px;
+    height: 8px;
+    background: #90d7dd;
+    border-radius: 50%;
+    box-shadow: 0 0 12px #90d7dd;
+}
+
+/* Título */
+
+.ob-hero-content h1 {
+    margin: 0 0 24px;
+
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -2.5px;
+
+    color: #ffffff;
+}
+
+.ob-hero-content h1 span {
+    color: #90d7dd;
+}
+
+/* Descrição */
+
+.ob-hero-content p {
+    max-width: 700px;
+    margin: 0 auto 34px;
+
+    color: #b9d0d6;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Botões */
+
+.ob-hero-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.ob-hero-primary,
+.ob-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    padding: 17px 28px;
+
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: all 0.25s ease;
+}
+
+.ob-hero-primary {
+    background: #90d7dd;
+    color: #102f3b;
+    border: 1px solid #90d7dd;
+}
+
+.ob-hero-primary span {
+    font-size: 22px;
+}
+
+.ob-hero-primary:hover {
+    background: #b2e6ea;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(144, 215, 221, 0.18);
+}
+
+.ob-hero-secondary {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.ob-hero-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: #90d7dd;
+    color: #90d7dd;
+}
+
+/* Benefícios */
+
+.ob-hero-benefits {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 26px;
+
+    margin-top: 42px;
+
+    color: #a8c5ce;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+
+    .ob-hero-section {
+        padding: 24px 5%;
+    }
+
+    .ob-hero-container {
+        padding: 55px 22px;
+        border-radius: 20px;
+    }
+
+    .ob-hero-content h1 {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+
+    .ob-hero-content h1 br {
+        display: none;
+    }
+
+    .ob-hero-content p {
+        font-size: 15px;
+    }
+
+    .ob-hero-badge {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .ob-hero-buttons {
+        flex-direction: column;
+    }
+
+    .ob-hero-primary,
+    .ob-hero-secondary {
+        width: 100%;
+    }
+
+    .ob-hero-benefits {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 30px;
+    }
+}

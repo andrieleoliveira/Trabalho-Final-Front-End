@@ -1,85 +1,143 @@
+import { useState } from "react";
 import vagalist from "../data/vaga.js";
 import VagaCard from "./VagaCard.jsx";
+import "./Vagas.css";
+
+const gruposFiltros = [
+    {
+        titulo: "Tipo de vaga",
+        opcoes: ["Efetivo", "Estágio", "Meio período"]
+    },
+    {
+        titulo: "Área de atuação",
+        opcoes: ["Engenharia", "Design", "Gestão"]
+    },
+    {
+        titulo: "Localização",
+        opcoes: ["São Paulo", "Santa Catarina", "Rio Grande do Sul"]
+    }
+];
 
 function Vagas() {
-    return(
-        <>
-        <main>
-            <div className="conteudo__header">
-                <h2>Últimas vagas</h2>
-                <span>7 vagas - atualizado agora</span>
-            </div>
 
-         {
-            vagalist.map((vaga) => (
-                <VagaCard
-                
-                    id={vaga.id}
-                    key={vaga.id}
-                    empresa={vaga.empresa}
-                    cargo={vaga.cargo}
-                    salario={vaga.salario}
-                    modelo={vaga.modelo}
-                    tempo={vaga.tempo}
-                />
-            ))
-         }
+    const [filtros, setFiltros] = useState([]);
 
+    function alterarFiltro(opcao) {
+        setFiltros(anteriores =>
+            anteriores.includes(opcao)
+                ? anteriores.filter(filtro => filtro !== opcao)
+                : [...anteriores, opcao]
+        );
+    }
 
+    function limparFiltros() {
+        setFiltros([]);
+    }
 
+    return (
+        <section className="ob-vagas-layout" id="vagas">
 
-        </main>
+            {/* Painel de filtros */}
 
-        <aside>
-            <div className="conteudo__header">
-                <h3>Filtros</h3>
-                <a id ="btn-limpar" href="">limpar</a>
-            </div>
-            <div className=" alert">
-                filtros limpar!
-            </div>
+            <aside className="ob-filtros">
 
-            <div className="conteudo__filter">
-                <p>Tipo de vaga</p>
+                <div className="ob-filtros-header">
 
-                <label htmlFor="ck-efetivo">
-                    <input  className="filtro" type="checkbox" name="ck-efetivo" id="ck-efetivo" /> Efetivo
-                </label>
-                <label htmlFor="ck-estagio">
-                    <input className="filtro" type="checkbox" name="ck-estagio" id="ck-estagio" /> Estágio
-                </label>
-                <label htmlFor="ck-meio">
-                    <input className="filtro" type="checkbox" name="ck-meio" id="ck-meio" /> Meio período
-                </label>
-            </div>
-            <div className="conteudo__filter">
-                <p>Área</p>
+                    <h3>Filtros</h3>
 
-                <label htmlFor="ck-engenharia">
-                    <input className = "filtro" type="checkbox" name="ck-engenharia" id="ck-engenharia" /> Engenharia
-                </label>
-                <label htmlFor="ck-design">
-                    <input className = "filtro" type="checkbox" name="ck-design" id="ck-design" /> Design
-                </label>
-                <label htmlFor="ck-gestao">
-                    <input className = "filtro" type="checkbox" name="ck-gestao" id="ck-gestao" /> Gestão
-                </label>
-            </div>
-            <div className="conteudo__filter">
-                <p>Localização</p>
+                    <button
+                        type="button"
+                        onClick={limparFiltros}
+                        className="ob-limpar-filtros"
+                    >
+                        Limpar
+                    </button>
 
-                <label htmlFor="ck-sp">
-                    <input className = "filtro" type="checkbox" name="ck-sp" id="ck-sp" /> São Paulo
-                </label>
-                <label htmlFor="ck-sc">
-                    <input className = "filtro" type="checkbox" name="ck-sc" id="ck-sc" /> Santa Catarina
-                </label>
-                <label htmlFor="ck-rs">
-                    <input className = "filtro" type="checkbox" name="ck-rs" id="ck-rs" /> Rio Grande do Sul
-                </label>
-            </div>
-        </aside>
-    </>  
-    )
+                </div>
+
+                <p className="ob-filtros-descricao">
+                    Personalize sua busca.
+                </p>
+
+                {gruposFiltros.map(grupo => (
+
+                    <div
+                        className="ob-filtro-grupo"
+                        key={grupo.titulo}
+                    >
+
+                        <h4>{grupo.titulo}</h4>
+
+                        {grupo.opcoes.map(opcao => (
+
+                            <label
+                                className="ob-filtro-opcao"
+                                key={opcao}
+                            >
+
+                                <input
+                                    type="checkbox"
+                                    checked={filtros.includes(opcao)}
+                                    onChange={() => alterarFiltro(opcao)}
+                                />
+
+                                <span>{opcao}</span>
+
+                            </label>
+
+                        ))}
+
+                    </div>
+
+                ))}
+
+            </aside>
+
+            {/* Listagem de vagas */}
+
+            <main className="ob-vagas-lista">
+
+                <div className="ob-vagas-header">
+
+                    <div>
+
+                        <span className="ob-vagas-label">
+                            ENCONTRE SEU PRÓXIMO DESAFIO
+                        </span>
+
+                        <h2>Últimas vagas.</h2>
+
+                        <p>
+                            Explore as oportunidades disponíveis.
+                        </p>
+
+                    </div>
+
+                    <div className="ob-vagas-contador">
+                        <span className="ob-vagas-dot"></span>
+                        {vagalist.length} vagas disponíveis
+                    </div>
+
+                </div>
+
+                {vagalist.map(vaga => (
+
+                    <VagaCard
+                        key={vaga.id}
+                        id={vaga.id}
+                        empresa={vaga.empresa}
+                        cargo={vaga.cargo}
+                        salario={vaga.salario}
+                        modelo={vaga.modelo}
+                        tempo={vaga.tempo}
+                    />
+
+                ))}
+
+            </main>
+
+        </section>
+    );
 }
+
 export default Vagas;
