@@ -1,0 +1,168 @@
+.ob-footer {
+    background: #102f3b;
+    color: #ffffff;
+    padding: 65px 6% 25px;
+    border: none;
+}
+
+.ob-footer,
+.ob-footer * {
+    box-sizing: border-box;
+}
+
+/* Estrutura principal */
+
+.ob-footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 50px;
+
+    max-width: 1680px;
+    margin: 0 auto;
+    padding-bottom: 50px;
+}
+
+/* Logo */
+
+.ob-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+}
+
+.ob-footer-logo:hover {
+    color: #90d7dd;
+}
+
+.ob-footer-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+
+    background: #90d7dd;
+    color: #102f3b;
+}
+
+.ob-footer-brand p {
+    max-width: 340px;
+    margin-top: 22px;
+    color: #b9d0d6;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* Colunas */
+
+.ob-footer-column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.ob-footer-column h3 {
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.ob-footer-column a {
+    color: #b9d0d6;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.ob-footer-column a:hover {
+    color: #90d7dd;
+    transform: translateX(4px);
+}
+
+/* Divisão inferior */
+
+.ob-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    max-width: 1680px;
+    margin: 0 auto;
+    padding-top: 25px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.ob-footer-bottom p {
+    margin: 0;
+    color: #9ebbc4;
+    font-size: 13px;
+}
+
+.ob-footer-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: #9ebbc4;
+    font-size: 13px;
+}
+
+.ob-footer-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #90d7dd;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(144, 215, 221, 0.6);
+}
+
+.ob-footer a:focus-visible {
+    outline: 2px solid #90d7dd;
+    outline-offset: 5px;
+    border-radius: 3px;
+}
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+
+    .ob-footer-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 40px;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+
+    .ob-footer {
+        padding: 45px 6% 25px;
+    }
+
+    .ob-footer-container {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .ob-footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ob-footer-logo {
+        font-size: 26px;
+    }
+}
