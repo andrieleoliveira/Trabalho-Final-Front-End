@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+
 import {
     User,
     Mail,
@@ -16,56 +17,125 @@ import "./Login.css";
 import "./Cadastro.css";
 
 function Cadastro() {
+
+    // Utilizei useState para armazenar os valores digitados
+    // e permitir que o React atualize a interface quando necessário.
     const [nome, setNome] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [confirmPassword, setConfirmPassword] = useState("");
+
+    // Estados independentes para controlar a visibilidade das senhas.
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+
+    // Objeto que armazena as mensagens de erro de cada campo.
     const [errors, setErrors] = useState({});
 
+    /*
+        Utilizei o useNavigate, do React Router, para realizar
+        a navegação entre as páginas sem recarregar a aplicação.
+
+        No cadastro, ele permite retornar ao login após
+        a conclusão das validações.
+    */
     const navigate = useNavigate();
 
-    // Limpa o erro quando o usuário altera o campo
+    /*
+        Essa função foi criada para evitar a repetição de código.
+
+        Quando o usuário começa a corrigir um campo, a função
+        limpa apenas a mensagem de erro daquele campo,
+        preservando os erros dos demais.
+
+        O parâmetro campo identifica qual erro deve ser limpo.
+    */
     function limparErro(campo) {
         setErrors((prev) => ({
+
+            // O prev representa o estado anterior dos erros.
+            // O spread (...) copia todas as propriedades existentes.
             ...prev,
+
+            // Os colchetes permitem selecionar dinamicamente
+            // o campo recebido e substituir seu erro por uma string vazia.
             [campo]: ""
         }));
     }
 
-    // Validação do cadastro
+    /*
+        Essa função foi criada para centralizar todas as
+        validações do formulário de cadastro.
+
+        O objetivo é impedir que o usuário prossiga com campos
+        vazios, e-mail inválido, senha muito curta ou senhas diferentes.
+
+        Dessa forma, todas as regras ficam organizadas em uma
+        única função, facilitando a manutenção do código.
+    */
     function handleSubmit(e) {
+
+        // O e representa o evento de envio do formulário.
+        // O preventDefault impede o recarregamento da página.
         e.preventDefault();
 
+        // Objeto temporário que armazena os erros encontrados
+        // a cada nova tentativa de cadastro.
         const novosErros = {};
 
+        // O trim remove espaços do início e do final,
+        // evitando que um campo com apenas espaços seja aceito.
         if (!nome.trim()) {
             novosErros.nome = "Informe seu nome completo.";
         }
 
         if (!email.trim()) {
             novosErros.email = "Informe seu e-mail.";
+
+        // Utilizei Regex para verificar o formato básico do e-mail.
+        // O test retorna true ou false, e o ! inverte esse resultado
+        // para identificar quando o formato é inválido.
         } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
             novosErros.email = "Informe um e-mail válido.";
         }
 
         if (!password.trim()) {
             novosErros.password = "Informe sua senha.";
+
+        // O length retorna a quantidade de caracteres da senha.
+        // Defini seis caracteres como regra mínima de validação.
         } else if (password.length < 6) {
             novosErros.password = "A senha deve possuir pelo menos 6 caracteres.";
         }
 
         if (!confirmPassword.trim()) {
             novosErros.confirmPassword = "Confirme sua senha.";
+
+        // O !== verifica se as senhas são diferentes,
+        // evitando erros de digitação durante o cadastro.
         } else if (password !== confirmPassword) {
             novosErros.confirmPassword = "As senhas não coincidem.";
         }
 
+        // Atualiza o estado dos erros para exibir
+        // as mensagens nos respectivos campos.
         setErrors(novosErros);
 
+        /*
+            O Object.keys retorna as chaves do objeto,
+            e o length verifica quantas chaves existem.
+
+            Se o resultado for zero, nenhuma validação encontrou erros.
+
+            Utilizei novosErros diretamente porque a atualização
+            do estado pelo setErrors pode não ser imediata.
+        */
         if (Object.keys(novosErros).length === 0) {
+
+            // Cadastro simulado, sem integração com banco de dados.
             alert("Cadastro simulado realizado com sucesso!");
+
+            // Retorna ao login sem recarregar a aplicação.
             navigate("/");
         }
     }
@@ -73,7 +143,6 @@ function Cadastro() {
     return (
         <main className="login-page cadastro-page">
 
-            {/* Painel de apresentação */}
             <section className="login-presentation">
 
                 <div className="login-logo">
@@ -129,7 +198,6 @@ function Cadastro() {
 
             </section>
 
-            {/* Painel de cadastro */}
             <section className="login-access">
 
                 <span className="login-platform">
@@ -148,13 +216,15 @@ function Cadastro() {
                         Preencha seus dados para começar.
                     </p>
 
+                    {/* O onSubmit chama a função handleSubmit.
+                        O noValidate desativa a validação padrão do navegador
+                        para utilizar as mensagens personalizadas. */}
                     <form
                         className="login-form cadastro-form"
                         onSubmit={handleSubmit}
                         noValidate
                     >
 
-                        {/* Nome completo */}
                         <div className="login-field">
 
                             <label htmlFor="nome">
@@ -169,6 +239,9 @@ function Cadastro() {
                                     type="text"
                                     value={nome}
                                     onChange={(e) => {
+
+                                        // Atualiza o estado com o valor digitado
+                                        // e limpa o erro do campo correspondente.
                                         setNome(e.target.value);
                                         limparErro("nome");
                                     }}
@@ -179,6 +252,8 @@ function Cadastro() {
                                 />
                             </div>
 
+                            {/* O operador && exibe a mensagem
+                                somente quando existe um erro. */}
                             {errors.nome && (
                                 <span id="nome-error" className="login-error-message" role="alert">
                                     {errors.nome}
@@ -187,7 +262,6 @@ function Cadastro() {
 
                         </div>
 
-                        {/* E-mail */}
                         <div className="login-field">
 
                             <label htmlFor="email">
@@ -220,7 +294,6 @@ function Cadastro() {
 
                         </div>
 
-                        {/* Senha */}
                         <div className="login-field">
 
                             <label htmlFor="password">
@@ -265,7 +338,6 @@ function Cadastro() {
 
                         </div>
 
-                        {/* Confirmação de senha */}
                         <div className="login-field">
 
                             <label htmlFor="confirmPassword">
