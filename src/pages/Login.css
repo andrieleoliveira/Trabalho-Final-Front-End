@@ -508,3 +508,20 @@
     }
 
 }
+/* Validação do formulário de login */
+
+.login-input.login-input-error {
+    border-color: #dc2626;
+}
+
+.login-input.login-input-error:focus-within {
+    border-color: #dc2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+.login-error-message {
+    color: #b91c1c;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
