@@ -17,12 +17,33 @@ function Login() {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [showPassword, setShowPassword] = useState(false);
+    const [errors, setErrors] = useState({});
 
     const navigate = useNavigate();
 
+    // Validação do formulário
     function handleSubmit(e) {
         e.preventDefault();
-        navigate("/home");
+
+        const novosErros = {};
+
+        if (!email.trim()) {
+            novosErros.email = "Informe seu e-mail.";
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+            novosErros.email = "Informe um e-mail válido.";
+        }
+
+        if (!password.trim()) {
+            novosErros.password = "Informe sua senha.";
+        } else if (password.length < 6) {
+            novosErros.password = "A senha deve possuir pelo menos 6 caracteres.";
+        }
+
+        setErrors(novosErros);
+
+        if (Object.keys(novosErros).length === 0) {
+            navigate("/home");
+        }
     }
 
     return (
@@ -99,38 +120,64 @@ function Login() {
                         Encontre oportunidades que combinam com você.
                     </p>
 
-                    <form className="login-form" onSubmit={handleSubmit}>
+                    <form
+                        className="login-form"
+                        onSubmit={handleSubmit}
+                        noValidate
+                    >
 
                         <div className="login-field">
                             <label htmlFor="email">E-mail</label>
 
-                            <div className="login-input">
+                            <div className={`login-input ${errors.email ? "login-input-error" : ""}`}>
                                 <Mail size={19} />
 
                                 <input
                                     id="email"
                                     value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
+                                    onChange={(e) => {
+                                        setEmail(e.target.value);
+                                        setErrors((prev) => ({
+                                            ...prev,
+                                            email: ""
+                                        }));
+                                    }}
                                     type="email"
                                     placeholder="seu@email.com"
                                     autoComplete="email"
+                                    aria-invalid={!!errors.email}
+                                    aria-describedby={errors.email ? "email-error" : undefined}
                                 />
                             </div>
+
+                            {errors.email && (
+                                <span id="email-error" className="login-error-message" role="alert">
+                                    {errors.email}
+                                </span>
+                            )}
                         </div>
 
                         <div className="login-field">
                             <label htmlFor="password">Senha</label>
 
-                            <div className="login-input">
+                            <div className={`login-input ${errors.password ? "login-input-error" : ""}`}>
                                 <Lock size={19} />
 
                                 <input
                                     id="password"
                                     value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
+                                    onChange={(e) => {
+                                        setPassword(e.target.value);
+                                        setErrors((prev) => ({
+                                            ...prev,
+                                            password: ""
+                                        }));
+                                    }}
                                     type={showPassword ? "text" : "password"}
                                     placeholder="Digite sua senha"
                                     autoComplete="current-password"
+                                    aria-invalid={!!errors.password}
+                                    aria-describedby={errors.password ? "password-error" : undefined}
                                 />
 
                                 <button
@@ -142,6 +189,12 @@ function Login() {
                                     {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
                                 </button>
                             </div>
+
+                            {errors.password && (
+                                <span id="password-error" className="login-error-message" role="alert">
+                                    {errors.password}
+                                </span>
+                            )}
                         </div>
 
                         <button type="submit" className="login-submit">

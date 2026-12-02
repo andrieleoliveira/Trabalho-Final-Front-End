@@ -16,6 +16,40 @@ import "./PublicarVaga.css";
 function PublicarVaga() {
 
     const navigate = useNavigate();
+    function salvar() {
+    // Função reservada para a publicação da vaga.
+}
+
+function handleSubmit(e) {
+    e.preventDefault();
+
+    const formulario = e.currentTarget;
+    const dados = new FormData(formulario);
+
+    const campos = {
+        empresa: "Nome da empresa",
+        cargo: "Cargo",
+        area: "Área de atuação",
+        salario: "Salário",
+        modelo: "Modelo de trabalho",
+        tipo: "Tipo de vaga",
+        localizacao: "Localização",
+        descricao: "Descrição completa"
+    };
+
+    for (const campo in campos) {
+        if (!dados.get(campo)?.trim()) {
+            alert(`Preencha o campo: ${campos[campo]}`);
+            formulario.elements.namedItem(campo).focus();
+            return;
+        }
+    }
+
+    salvar();
+
+    alert("Vaga publicada com sucesso!");
+    formulario.reset();
+}
 
     return (
         <main className="publicar-page">
@@ -58,7 +92,7 @@ function PublicarVaga() {
 
                     <form
                         className="publicar-form"
-                        onSubmit={(e) => e.preventDefault()}
+                        onSubmit={handleSubmit}
                     >
 
                         {/* Informações da vaga */}
