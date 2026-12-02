@@ -1,7 +1,19 @@
 import { Link } from "react-router";
 import "./VagaCard.css";
 
-function VagaCard({ id, empresa, cargo, salario, modelo, tempo }) {
+function VagaCard({
+    id,
+    empresa,
+    cargo,
+    salario,
+    modelo,
+    tempo,
+    area,
+    tipo,
+    cidade,
+    localizacao,
+    descricao
+}) {
 
     const iniciais = empresa
         .split(" ")
@@ -11,6 +23,7 @@ function VagaCard({ id, empresa, cargo, salario, modelo, tempo }) {
         .toUpperCase();
 
     return (
+
         <article className="ob-vaga-card">
 
             <div className="ob-vaga-avatar">
@@ -32,10 +45,42 @@ function VagaCard({ id, empresa, cargo, salario, modelo, tempo }) {
                 </span>
 
                 <div className="ob-vaga-tags">
+
                     <span className="ob-vaga-tag">
                         {modelo}
                     </span>
+
+                    {tipo && (
+                        <span className="ob-vaga-tag">
+                            {tipo}
+                        </span>
+                    )}
+
+                    {area && (
+                        <span className="ob-vaga-tag">
+                            {area}
+                        </span>
+                    )}
+
                 </div>
+
+                {localizacao && (
+
+                    <p className="ob-vaga-localizacao">
+                        {cidade
+                            ? `${cidade} - ${localizacao}`
+                            : localizacao}
+                    </p>
+
+                )}
+
+                {descricao && (
+
+                    <p className="ob-vaga-descricao">
+                        {descricao}
+                    </p>
+
+                )}
 
             </div>
 
@@ -56,7 +101,9 @@ function VagaCard({ id, empresa, cargo, salario, modelo, tempo }) {
             </div>
 
         </article>
+
     );
+
 }
 
 export default VagaCard;

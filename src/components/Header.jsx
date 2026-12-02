@@ -47,13 +47,9 @@ export default function Header() {
 
           {/* Links de navegação */}
           <div className="ob-links">
-            <Link to="/home" onClick={() => setMenuAberto(false)}>
-              Início
-            </Link>
+            <a href="#top">Início</a>
 
-            <Link to="/home#vagas" onClick={() => setMenuAberto(false)}>
-              Explorar vagas
-            </Link>
+            <a href="#vagas">Explorar vagas</a>
           </div>
 
           {/* Botões */}
