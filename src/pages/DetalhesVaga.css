@@ -1,0 +1,162 @@
+.ob-detalhe-vaga {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: 36px clamp(16px, 5vw, 48px) 64px;
+    box-sizing: border-box;
+    color: #102f3b;
+}
+
+.ob-detalhe-voltar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    margin-bottom: 24px;
+    padding: 10px 16px;
+
+    background: #ffffff;
+    border: 1px solid #d0e0e5;
+    border-radius: 12px;
+
+    color: #102f3b;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+.ob-detalhe-voltar:hover {
+    background: #e4f2f3;
+    border-color: #276675;
+    color: #276675;
+}
+
+.ob-detalhe-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(260px, 320px);
+    align-items: start;
+    gap: 24px;
+}
+
+.ob-detalhe-card {
+    padding: clamp(20px, 4vw, 32px);
+    background: #ffffff;
+    border: 1px solid #d0e0e5;
+    border-radius: 18px;
+}
+
+.ob-detalhe-cabecalho {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.ob-detalhe-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 56px;
+    height: 56px;
+    border-radius: 14px;
+    background: #e4f2f3;
+    color: #276675;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.ob-detalhe-empresa {
+    margin: 0;
+    color: #276675;
+    font-weight: 700;
+}
+
+.ob-detalhe-card h1 {
+    margin: 6px 0;
+    font-size: clamp(25px, 4vw, 38px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+}
+
+.ob-detalhe-card h2 {
+    margin: 0 0 14px;
+    font-size: 19px;
+}
+
+.ob-detalhe-tempo {
+    margin: 0;
+    color: #526d7a;
+    font-size: 13px;
+}
+
+.ob-detalhe-descricao {
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid #e4edef;
+}
+
+.ob-detalhe-descricao p {
+    margin: 0;
+    color: #526d7a;
+    line-height: 1.7;
+}
+
+.ob-detalhe-dados {
+    margin: 0 0 22px;
+}
+
+.ob-detalhe-dados > div {
+    padding: 10px 0;
+    border-bottom: 1px solid #e4edef;
+}
+
+.ob-detalhe-dados dt {
+    color: #526d7a;
+    font-size: 13px;
+}
+
+.ob-detalhe-dados dd {
+    margin: 4px 0 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.ob-detalhe-candidatar {
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: #276675;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ob-detalhe-candidatar:hover:not(:disabled) {
+    background: #194b59;
+}
+
+.ob-detalhe-candidatar:focus-visible,
+.ob-detalhe-voltar:focus-visible {
+    outline: 2px solid #276675;
+    outline-offset: 4px;
+}
+
+.ob-detalhe-candidatar:disabled {
+    background: #e4f2f3;
+    color: #214f59;
+    cursor: default;
+}
+
+.ob-detalhe-confirmacao {
+    margin: 12px 0 0;
+    color: #205945;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+@media (max-width: 750px) {
+    .ob-detalhe-layout {
+        grid-template-columns: 1fr;
+    }
+}

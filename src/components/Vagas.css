@@ -195,3 +195,246 @@
         font-size: 30px;
     }
 }
+
+/* Filtro de faixa salarial */
+
+.ob-salario-valores {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+
+    margin: 20px 0 10px;
+
+    color: #276675;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.ob-range-container {
+    position: relative;
+
+    height: 34px;
+    width: 100%;
+}
+
+.ob-range-trilho {
+    position: absolute;
+    top: 14px;
+
+    width: 100%;
+    height: 6px;
+
+    background: #dce8eb;
+    border-radius: 10px;
+}
+
+.ob-range-progresso {
+    position: absolute;
+    top: 14px;
+
+    height: 6px;
+
+    background: #276675;
+    border-radius: 10px;
+}
+
+.ob-range-container input[type="range"] {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 34px;
+
+    margin: 0;
+    padding: 0;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: transparent;
+    pointer-events: none;
+}
+
+.ob-range-container input[type="range"]::-webkit-slider-thumb {
+    width: 18px;
+    height: 18px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: #276675;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 1px #276675;
+
+    cursor: grab;
+    pointer-events: auto;
+}
+
+.ob-range-container input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+
+    background: #276675;
+    border: 3px solid #ffffff;
+    border-radius: 50%;
+
+    box-shadow: 0 0 0 1px #276675;
+
+    cursor: grab;
+    pointer-events: auto;
+}
+
+.ob-range-container input[type="range"]:focus-visible {
+    outline: 2px solid #276675;
+    outline-offset: 4px;
+    border-radius: 8px;
+    z-index: 3;
+}
+
+.ob-range-container input[type="range"]::-webkit-slider-thumb:active {
+    cursor: grabbing;
+}
+
+.ob-salario-legenda {
+    margin: 8px 0 0;
+
+    color: #78919b;
+    font-size: 11px;
+    text-align: center;
+}
+
+/* Nenhuma vaga encontrada */
+
+.ob-vagas-vazio {
+    padding: 60px 25px;
+
+    background: #ffffff;
+    border: 1px solid #d0e0e5;
+    border-radius: 18px;
+
+    text-align: center;
+}
+
+.ob-vazio-icone {
+    display: block;
+    margin-bottom: 16px;
+
+    font-size: 36px;
+}
+
+.ob-vagas-vazio h3 {
+    margin: 0 0 12px;
+
+    color: #102f3b;
+    font-size: 22px;
+}
+
+.ob-vagas-vazio p {
+    color: #78919b;
+    font-size: 14px;
+}
+
+.ob-vagas-vazio button {
+    margin-top: 16px;
+    padding: 12px 22px;
+
+    background: #276675;
+    border: none;
+    border-radius: 8px;
+
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.ob-vagas-vazio button:hover {
+    background: #194b59;
+}
+
+/* Paginação de vagas */
+
+.ob-paginacao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+    margin-top: 32px;
+}
+
+.ob-paginacao button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: #ffffff;
+    border: 1px solid #d0e0e5;
+    border-radius: 10px;
+
+    color: #526d7a;
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ob-paginacao button:hover:not(:disabled) {
+    background: #e4f2f3;
+    border-color: #276675;
+    color: #276675;
+}
+
+.ob-paginacao .ob-paginacao-ativa {
+    background: #276675;
+    border-color: #276675;
+    color: #ffffff;
+}
+
+.ob-paginacao .ob-paginacao-ativa:hover {
+    background: #194b59;
+    color: #ffffff;
+}
+
+.ob-paginacao .ob-paginacao-seta {
+    font-size: 20px;
+}
+
+.ob-paginacao button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+.ob-paginacao-info {
+    margin-top: 16px;
+
+    color: #78919b;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Responsividade da paginação */
+
+@media (max-width: 500px) {
+
+    .ob-paginacao {
+        gap: 5px;
+    }
+
+    .ob-paginacao button {
+        width: 30px;
+        height: 34px;
+        font-size: 12px;
+    }
+
+}

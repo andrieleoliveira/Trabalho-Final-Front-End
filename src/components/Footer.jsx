@@ -44,8 +44,8 @@ function Footer() {
                 <div className="ob-footer-column">
                     <h3>Para candidatos</h3>
 
-                    <Link to="/home">Início</Link>
-                    <Link to="/home#vagas">Explorar vagas</Link>
+                    <a href="#top">Início</a>
+                    <a href="#vagas">Explorar vagas</a>
                     <Link to="/cadastro">Criar conta</Link>
                     <Link to="/">Entrar</Link>
                 </div>
@@ -63,7 +63,7 @@ function Footer() {
                     <h3>OpenBoard</h3>
 
                     <Link to="/home#sobre">Sobre nós</Link>
-                    <Link to="/home#depoimentos">Depoimentos</Link>
+                    <a href="#depoimentos">Depoimentos</a>
                 </div>
 
             </div>
